@@ -143,18 +143,26 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       version: SERVICE_VERSION,
       description:
         "Live SSRF-guarded DNS dangling CNAME takeover probe, crt.sh Certificate Transparency monitor & Terraform/BIND SPF/DMARC/CAA firewall via x402 Base USDC.",
+      "x-guidance":
+        "Use GET /api/sample/probe and GET /api/sample/ct for free calibrated previews. Paid routes POST /api/zone/probe ($0.01), POST /api/zone/ct ($0.015), POST /api/zone/harden ($0.01), and GET /api/zone/fixtures ($0.005) settle on Base USDC via x402.",
+      contact: {
+        name: "GeWenbo (gewenbo.eth)",
+        url: PAYMENT_PORTAL,
+      },
     },
     servers: [{ url: baseUrl }],
     paths: {
       "/api/health": {
         get: {
           summary: "Service health & pricing metadata",
+          security: [],
           responses: { "200": { description: "Healthy service status" } },
         },
       },
       "/api/sample/probe": {
         get: {
           summary: "Free calibrated dangling CNAME & zonefile audit sample",
+          security: [],
           responses: {
             "200": {
               description: "Sample audit JSON",
@@ -166,6 +174,7 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       "/api/sample/ct": {
         get: {
           summary: "Free Certificate Transparency (crt.sh) audit sample",
+          security: [],
           responses: {
             "200": {
               description: "Sample CT JSON",
@@ -177,6 +186,7 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       "/api/zone/probe": {
         post: {
           summary: "Live DNS dangling CNAME takeover & zonefile audit ($0.01 Base USDC)",
+          "x-payment-info": { pricingMode: "exact", amountUsd: PRICING.probeUsd, network: "eip155:8453" },
           responses: {
             "200": { description: "Zone audit result", content: { "application/json": { example: sampleProbe } } },
             "402": { description: "x402 Payment Required" },
@@ -186,6 +196,7 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       "/api/zone/ct": {
         post: {
           summary: "Live crt.sh Certificate Transparency subdomain audit ($0.015 Base USDC)",
+          "x-payment-info": { pricingMode: "exact", amountUsd: PRICING.ctUsd, network: "eip155:8453" },
           responses: {
             "200": { description: "CT subdomain audit result", content: { "application/json": { example: sampleCt } } },
             "402": { description: "x402 Payment Required" },
@@ -195,6 +206,7 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       "/api/zone/harden": {
         post: {
           summary: "Generate hardened CAA/SPF/DMARC records & CI watchdog ($0.01 Base USDC)",
+          "x-payment-info": { pricingMode: "exact", amountUsd: PRICING.hardenUsd, network: "eip155:8453" },
           responses: {
             "200": { description: "Hardened DNS records & CI YAML", content: { "application/json": { example: sampleHarden } } },
             "402": { description: "x402 Payment Required" },
@@ -204,6 +216,7 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       "/api/zone/fixtures": {
         get: {
           summary: "Calibrated DNS takeover & zonefile fixtures ($0.005 Base USDC)",
+          "x-payment-info": { pricingMode: "exact", amountUsd: PRICING.fixturesUsd, network: "eip155:8453" },
           responses: {
             "200": { description: "Fixtures payload", content: { "application/json": { example: sampleFixtures } } },
             "402": { description: "x402 Payment Required" },
@@ -213,6 +226,7 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       "/mcp": {
         post: {
           summary: "Streamable HTTP MCP JSON-RPC 2.0 endpoint",
+          security: [],
           responses: { "200": { description: "JSON-RPC 2.0 response" } },
         },
       },
