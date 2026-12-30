@@ -1,0 +1,31 @@
+{
+  "name": "zoneguard-x402",
+  "version": "1.0.0",
+  "description": "Live DNS dangling CNAME subdomain takeover probe, Certificate Transparency (crt.sh) subdomain monitor & SPF/DMARC/CAA zonefile firewall via x402 ($0.01 Base USDC), Streamable HTTP MCP & CLI.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "zoneguard-x402": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "subdomain-takeover",
+    "dangling-cname",
+    "certificate-transparency",
+    "crt-sh",
+    "dns-security",
+    "dmarc-spf-caa",
+    "terraform-dns",
+    "mcp",
+    "x402",
+    "base-usdc"
+  ],
+  "author": "GeWenbo (gewenbo.eth)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
