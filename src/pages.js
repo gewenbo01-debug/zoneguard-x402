@@ -217,7 +217,7 @@ export function renderHomePage() {
         <button id="verifyTxBtn" type="button">Verify On-Chain &amp; Download ZIP</button>
         <a href="${esc(PAYPAL_URL)}" class="btn btn-ghost" target="_blank" rel="noopener">Pay $19 via PayPal</a>
         <a href="/api/sample-kit" class="btn btn-ghost">Download Free Sample ZIP</a>
-        <a href="https://psyverse.fun/pay?sku=sovereign-ai&amp;src=zoneguard-x402#arsenal" class="btn btn-ghost" target="_blank" rel="noopener">All-125-Kit Bundle ($59)</a>
+        <a href="https://psyverse.fun/pay?sku=sovereign-ai&amp;src=zoneguard-x402#arsenal" class="btn btn-ghost" target="_blank" rel="noopener">All-126-Kit Bundle ($59)</a>
       </div>
       <pre id="txOut" style="margin-top:14px;">Awaiting txHash verification... or download the free 2-file sample kit above.</pre>
     </section>

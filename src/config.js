@@ -288,7 +288,7 @@ export const ZONEGUARD_GUIDES = [
       },
       {
         q: "How much does ZoneGuard cost compared to UpGuard or Detectify?",
-        a: "UpGuard, SecurityScorecard, and Detectify charge $99-$399/mo. ZoneGuard's self-hosted MIT kit is a one-time $19 purchase (or $59 in the All-125-Kit Bundle).",
+        a: "UpGuard, SecurityScorecard, and Detectify charge $99-$399/mo. ZoneGuard's self-hosted MIT kit is a one-time $19 purchase (or $59 in the All-126-Kit Bundle).",
       },
       {
         q: "Does ZoneGuard check for missing DNSSEC or redundant nameservers?",
